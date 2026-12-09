@@ -4,6 +4,27 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ---
 
+## v1.4.0 (2026-12-09)
+
+Goes with game v1.4.0. Mods built against this SDK now run **natively** instead of in compatibility mode.
+
+### Native loading
+- Game v1.4.0 resolves the reference to `ServerAdminSimulator.ModSDK` with its own assembly, so SDK mods bind to the
+  real game types. `GetHooks()`, terminal command handlers and random-event trigger actions work for SDK mods now.
+- This also applies to mods built with SDK v1.3.0 and earlier - no rebuild needed (as long as they only use members
+  that exist in the game, see below).
+- Don't ship `ServerAdminSimulator.ModSDK.dll` with a mod; the game ignores it.
+
+### Stub fixes (the stubs now match the game exactly)
+- `ServerData.IsOnline` is a property (`{ get; set; }`) like in the game. Mods built with an older SDK that read
+  this field fail inside the method that uses it - rebuild them against v1.4.0.
+- `ContractPersonality` is now `ClientPersonality`, the game's name for it (`ContractConfig.personality`).
+- `ContractCategory.Standard` added; `General` stays as an obsolete alias with the same value.
+- The game added single-argument `EconomyModel.AddIncome(float)` and `ReputationSystem.RegisterSuccess(float)`
+  overloads, so these SDK calls work in older mods too.
+
+---
+
 ## v1.3.0 (2026-10-13)
 
 Adds mod support for the game's new hardware layer: mainboards, network switches and tower servers.

@@ -119,7 +119,7 @@ public class ServerData
     /// <summary>Player-visible name of the server.</summary>
     public string displayName;
     /// <summary>True when the server is powered on and accepting contracts.</summary>
-    public bool IsOnline;
+    public bool IsOnline { get; set; }
     /// <summary>Maximum storage in GB provided by this server's installed storage component (0 = no storage installed).</summary>
     public int MaxStorageGB { get; }
     /// <summary>Current storage usage as a percentage (0–100) of MaxStorageGB.</summary>

@@ -64,20 +64,29 @@ public class MyMod : IServerAdminMod
 %APPDATA%\..\LocalLow\Ice-Phoenix\Server-Admin Simulator\Mods\
 ```
 
-The game's ModLoader scans this folder on startup and loads every valid `IServerAdminMod` implementation it finds. You only need to copy your own mod DLL — the game already ships with `ServerAdminSimulator.ModSDK.dll` bundled internally, so your reference to it resolves automatically at runtime.
+The game's ModLoader scans this folder on startup and loads every valid `IServerAdminMod` implementation it finds. You only need to copy your own mod DLL. Do **not** ship `ServerAdminSimulator.ModSDK.dll` with your mod (the game ignores it anyway): from game **v1.4.0** on, the game answers your mod's reference to the SDK with its own assembly, so your mod binds directly to the real game types.
 
 ---
 
-## Compatibility Mode
+## Native Loading (game v1.4.0+)
 
-Mods built against this SDK reference a separate, independently-compiled copy of `IServerAdminMod` — not the game's own internal one. The game detects this automatically (as of **v1.1.4**) and loads your mod through a compatibility bridge, so you don't need to do anything differently. Two things don't carry over through that bridge, though:
+The SDK DLL only contains *stubs* that mirror the game's public mod API under the same type names. Since game **v1.4.0**
+the game redirects every reference to `ServerAdminSimulator.ModSDK` to its own assembly, so a mod built against this
+SDK runs **natively** — including `GetHooks()`, `ModTerminalCommandData.Handler` and `ModRandomEventData.TriggerAction`.
+This also applies to mods that were already built against SDK v1.3.0 and earlier; they don't need to be rebuilt.
 
-- **`GetHooks()` is not supported.** Hook method signatures reference the game's internal `GameController`/`ContractConfig`/`RandomEventSystem` types directly, which can't be bridged across assemblies. Return `null` (or don't override it) — the rest of your mod loads normally.
-- **Delegate fields are dropped**, specifically `ModTerminalCommandData.Handler` and `ModRandomEventData.TriggerAction`. The surrounding data (command name/description/usage, event title/description/weight/etc.) still loads and displays fine — only the executable callback itself is skipped, since it also carries a `GameController` parameter.
+On game versions **before v1.4.0** the SDK copy was loaded as a separate assembly and mods ran in a limited
+*compatibility mode*: hooks were skipped and delegate fields (command handlers, event triggers) were dropped. If you
+still see `"was built against an incompatible IServerAdminMod copy ... loading in compatibility mode"` in the log, the
+game is older than v1.4.0.
 
-Everything else — components, contracts, racks, servers, software, staff, achievements, challenges, rivals, loans, insurance, seasonal events, news entries, zero-day exploits, and localization — works exactly as documented below.
+Two things to keep in mind:
 
-If you see `"was built against an incompatible IServerAdminMod copy ... loading in compatibility mode"` in the game's log, that's expected and not an error — it just means the two limitations above apply to that mod.
+- **Only use what the SDK exposes, with the SDK's signatures.** Because your mod calls straight into the game, every
+  member you use must exist in the game exactly like that. The SDK is kept in sync with the game; v1.4.0 fixed the
+  last mismatches (`ServerData.IsOnline` is a property, the personality enum is `ClientPersonality`, the first
+  `ContractCategory` value is `Standard`).
+- **Don't bundle the SDK DLL** in your mod folder or Workshop upload. It's ignored, so it only adds clutter.
 
 ---
 
@@ -96,16 +105,16 @@ If you see `"was built against an incompatible IServerAdminMod copy ... loading 
 | `GetStaff()` | v1 | Hireable staff members |
 | `GetAchievements()` | v2 | Custom unlockable achievements |
 | `GetChallenges()` | v2 | Timed challenge objectives |
-| `GetRandomEvents()` | v2 | Events that fire randomly during gameplay *(`TriggerAction` dropped in [Compatibility Mode](#compatibility-mode))* |
+| `GetRandomEvents()` | v2 | Events that fire randomly during gameplay |
 | `GetRivals()` | v3 | Competitor companies with market share |
 | `GetLoanOffers()` | v3 | Custom bank loan products |
 | `GetInsurancePolicies()` | v3 | Custom insurance policies |
 | `GetSeasonalEvents()` | v3 | Month-based income modifiers |
-| `GetTerminalCommands()` | v3 | Custom in-game terminal commands *(handler dropped in [Compatibility Mode](#compatibility-mode))* |
+| `GetTerminalCommands()` | v3 | Custom in-game terminal commands |
 | `GetNewsEntries()` | v3 | Breaking-news ticker headlines |
 | `GetZeroDayExploits()` | v3 | Special hacking tools with limited uses |
 | `GetLocalization(lang)` | v3 | Translations keyed by language code (`"en"`, `"de"`, …) |
-| `GetHooks()` | v3 | Returns your `ModGameHooks` subclass *(not available in [Compatibility Mode](#compatibility-mode))* |
+| `GetHooks()` | v3 | Returns your `ModGameHooks` subclass |
 
 ### Hardware Methods (`IServerAdminModHardware`, optional)
 
