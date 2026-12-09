@@ -4,6 +4,17 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ---
 
+## Unreleased
+
+### ExampleMod
+- The post-build copy (`CopyToMods`) now targets the game's real Mods folder
+  `%APPDATA%\..\LocalLow\Ice-Phoenix\Server-Admin Simulator\Mods\` (it used `ServerAdminSimulator` without space and
+  hyphen, a folder the game only reads for backwards compatibility).
+- The folder can be changed with `-p:ModsFolder="..."`, and the copy can be switched off with `-p:CopyModToGame=false`
+  (e.g. when building release files).
+
+---
+
 ## v1.4.0 (2026-12-09)
 
 Goes with game v1.4.0. Mods built against this SDK now run **natively** instead of in compatibility mode.
