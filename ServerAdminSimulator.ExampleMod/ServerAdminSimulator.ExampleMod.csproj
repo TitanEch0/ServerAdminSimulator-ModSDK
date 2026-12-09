@@ -13,13 +13,16 @@
   </ItemGroup>
 
   <!--
-    Nach dem Build die DLL automatisch in den Mods-Ordner kopieren.
-    Passe den Pfad an dein System an.
+    Nach dem Build die DLL automatisch in den Mods-Ordner des Spiels kopieren.
+    Anderer Ordner:  dotnet build -p:ModsFolder="D:\Pfad\zu\Mods\"
+    Nicht kopieren:  dotnet build -p:CopyModToGame=false
   -->
-  <Target Name="CopyToMods" AfterTargets="Build">
-    <PropertyGroup>
-      <ModsFolder>$(APPDATA)\..\LocalLow\Ice-Phoenix\ServerAdminSimulator\Mods\</ModsFolder>
-    </PropertyGroup>
+  <PropertyGroup>
+    <ModsFolder Condition="'$(ModsFolder)' == ''">$(APPDATA)\..\LocalLow\Ice-Phoenix\Server-Admin Simulator\Mods\</ModsFolder>
+    <CopyModToGame Condition="'$(CopyModToGame)' == ''">true</CopyModToGame>
+  </PropertyGroup>
+
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(CopyModToGame)' == 'true'">
     <MakeDir Directories="$(ModsFolder)" />
     <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll"
           DestinationFolder="$(ModsFolder)"
