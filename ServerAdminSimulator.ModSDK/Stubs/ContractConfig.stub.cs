@@ -21,10 +21,10 @@ public class ContractConfig
     public float  slaUptimePercent;
     /// <summary>Multiplier applied to the SLA penalty on violation.</summary>
     public float  slaPenaltyMultiplier;
-    /// <summary>"General","AITraining","CryptoMining","VideoStreaming","Government"</summary>
+    /// <summary>"Standard","AITraining","CryptoMining","VideoStreaming","Government","WebsiteHosting","SaaSHosting"</summary>
     public ContractCategory category;
     /// <summary>"Standard","Tough","Friendly","Strict","Desperate"</summary>
-    public ContractPersonality personality;
+    public ClientPersonality personality;
     /// <summary>Minimum storage in GB the assigned server must provide (0 = no SLA on storage).</summary>
     public int requiredStorageGB;
 }
@@ -33,7 +33,10 @@ public class ContractConfig
 public enum ContractCategory
 {
     /// <summary>General-purpose hosting workload.</summary>
-    General,
+    Standard = 0,
+    /// <summary>Old name of <see cref="Standard"/> (same value).</summary>
+    [System.Obsolete("Use ContractCategory.Standard — the game's name for this value.")]
+    General = 0,
     /// <summary>Machine-learning training jobs with sustained high compute demand.</summary>
     AITraining,
     /// <summary>Cryptocurrency mining with volatile income per tick.</summary>
@@ -49,7 +52,7 @@ public enum ContractCategory
 }
 
 /// <summary>Client personality affecting negotiation chance and cancellation tolerance.</summary>
-public enum ContractPersonality
+public enum ClientPersonality
 {
     /// <summary>Balanced negotiation behaviour.</summary>
     Standard,
