@@ -81,3 +81,14 @@ public interface IServerAdminModHardware
     /// <summary>Returns switch models added to the network manager shop.</summary>
     IEnumerable<ModSwitchModelData> GetSwitchModels();
 }
+
+/// <summary>
+/// Optional interface (game v1.5+): implement it in addition to IServerAdminMod to add scenarios to the scenario
+/// mode. Mods that don't implement it keep loading unchanged; older games simply ignore it.
+/// May return null or an empty collection.
+/// </summary>
+public interface IServerAdminModScenarios
+{
+    /// <summary>Scenarios offered in the new-game dialog. Picking one adds your mod to that save automatically.</summary>
+    IEnumerable<ModScenarioData> GetScenarios();
+}

@@ -6,6 +6,11 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ## Unreleased
 
+### Scenarios (game v1.5)
+- New optional interface `IServerAdminModScenarios` with `GetScenarios()` and the data class `ModScenarioData`:
+  mods can add scenarios to the new scenario mode (start situation, rules, goal, time limit). Picking a mod scenario
+  adds the mod to that save automatically. Mods that don't implement the interface are unaffected.
+
 ### ExampleMod
 - The post-build copy (`CopyToMods`) now targets the game's real Mods folder
   `%APPDATA%\..\LocalLow\Ice-Phoenix\Server-Admin Simulator\Mods\` (it used `ServerAdminSimulator` without space and
