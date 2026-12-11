@@ -413,3 +413,50 @@ public class ModZeroDayData
     /// <summary>Number of times the exploit can be used before it is consumed.</summary>
     public int    Uses                = 2;
 }
+
+// ── Scenario (v5, optional interface IServerAdminModScenarios) ───────────────
+
+/// <summary>
+/// A scenario for the scenario mode: a fixed starting situation with one goal. Texts are literal (give them in the
+/// player's language via LocalizationSystem if you like). Strings are case-insensitive.
+/// </summary>
+public class ModScenarioData
+{
+    /// <summary>Unique id within your mod (the game prefixes it with "mod:").</summary>
+    public string Id                     = "";
+    public string Title                  = "";
+    public string Description            = "";
+
+    // ── Start ──
+    public float  StartBalance           = 10000f;
+    public float  StartReputation        = 0f;
+    /// <summary>Racks besides the starting rack (0 … 6).</summary>
+    public int    ExtraRacks             = 0;
+    /// <summary>Starting servers (basic chassis, 0 … 24).</summary>
+    public int    StartServers           = 1;
+    /// <summary>Age of the starting servers' parts in ticks (144 = one game day). Old parts run hotter and fail more often.</summary>
+    public int    ServerAgeTicks         = 0;
+    /// <summary>"spring", "summer", "autumn" or "winter".</summary>
+    public string StartSeason            = "spring";
+    /// <summary>"normal", "heatwave" or "coldsnap".</summary>
+    public string StartWeather           = "normal";
+    public int    StartWeatherDays       = 0;
+
+    // ── Rules ──
+    /// <summary>Random event frequency (1 = normal).</summary>
+    public float  EventMultiplier        = 1f;
+    /// <summary>How fast new contract offers arrive (1 = normal, 2 = twice as fast).</summary>
+    public float  ContractRateMultiplier = 1f;
+    /// <summary>Keep the story campaign running (off by default in scenarios).</summary>
+    public bool   KeepStory              = false;
+
+    // ── Goal ──
+    /// <summary>"balance", "reputation", "pue" (lower is better), "contracts", "income" (earned since start),
+    /// "servers" or "tickets" (resolved since start).</summary>
+    public string Goal                   = "balance";
+    public float  GoalTarget             = 100000f;
+    /// <summary>How long the goal must hold, in ticks (0 = reaching it once is enough).</summary>
+    public int    GoalHoldTicks          = 0;
+    /// <summary>Time limit in game days (0 = none).</summary>
+    public int    TimeLimitDays          = 0;
+}

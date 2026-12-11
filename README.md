@@ -125,6 +125,38 @@ Implement this second interface on the same class to add mainboards and switches
 | `GetMotherboards()` | v4 | Mainboards for the server configurator (sockets, RAM slots, PCIe slots, drive connectors, NIC limit) |
 | `GetSwitchModels()` | v4 | Network switch models for the network manager shop |
 
+### Scenario Methods (`IServerAdminModScenarios`, optional, game v1.5+)
+
+Implement this interface on the same class to add scenarios to the scenario mode (new-game dialog → *Scenario*).
+A scenario is declarative: a starting situation, optional rules and one goal. When a player picks your scenario,
+your mod is added to that save automatically.
+
+| Method | API | Description |
+|---|:---:|---|
+| `GetScenarios()` | v5 | Scenarios (`ModScenarioData`) offered in the new-game dialog |
+
+```csharp
+public class MyMod : IServerAdminMod, IServerAdminModScenarios
+{
+    // ... IServerAdminMod members ...
+
+    public IEnumerable<ModScenarioData> GetScenarios() => new[]
+    {
+        new ModScenarioData
+        {
+            Id = "frozen_north", Title = "Frozen North", Description = "Free cooling all year — but the budget is tight.",
+            StartBalance = 6000f, ExtraRacks = 1, StartServers = 3, StartSeason = "winter", StartWeather = "coldsnap", StartWeatherDays = 4,
+            Goal = "pue", GoalTarget = 1.15f, GoalHoldTicks = 144, TimeLimitDays = 20,
+        },
+    };
+}
+```
+
+Goals: `balance`, `reputation`, `pue` (lower is better), `contracts`, `income` (earned since the start), `servers`,
+`tickets` (resolved since the start). `GoalHoldTicks` makes the goal hold for a while (6 ticks = 1 game hour,
+144 = 1 day); `TimeLimitDays = 0` means no limit. Seasons: `spring`, `summer`, `autumn`, `winter` (a game year has
+four seasons of 10 days); weather: `normal`, `heatwave`, `coldsnap`.
+
 ### Lifecycle Hooks (`ModGameHooks`)
 
 Extend `ModGameHooks` and override only what you need — all methods are no-ops by default.
