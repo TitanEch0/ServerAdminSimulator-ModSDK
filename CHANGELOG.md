@@ -4,7 +4,9 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ---
 
-## Unreleased
+## v1.5.0 (2026-12-11)
+
+Goes with game v1.5.0.
 
 ### Scenarios (game v1.5)
 - New optional interface `IServerAdminModScenarios` with `GetScenarios()` and the data class `ModScenarioData`:
