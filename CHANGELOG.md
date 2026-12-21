@@ -4,6 +4,20 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ---
 
+## v1.6.0 (2026-12-21) — API v6, game v1.9
+
+### Added (need game v1.9.0)
+- `ModManifest.Dependencies` is now honoured: dependencies are activated automatically and loaded first. Upgrade chains
+  (`UpgradesFromAssetName`) work across mods.
+- `"loc:<key>"` in any text field of mod content is resolved from the mod's `GetLocalization`.
+- `GameController.ModDataGet / ModDataSet / ModDataHas / ModDataClear` — per-mod numbers saved with the game.
+- `GameController.ModNotify`, `ModTriggerEvent`, `ModOfferContract`.
+- Game start parameter `-sas-test-mod "<name>"` for a quick, unsaved test game.
+
+Mods built with SDK 1.4–1.5 keep running unchanged.
+
+---
+
 ## v1.5.1 (2026-12-21)
 
 Checked against game v1.8: every type, field and method of the SDK still matches the game exactly, so mods built with

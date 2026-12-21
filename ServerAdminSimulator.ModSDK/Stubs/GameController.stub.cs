@@ -28,6 +28,26 @@ public class GameController
     public void SwapStorage(ServerData server) { }
     /// <summary>Moves an active contract to a different server, freeing its old allocation and reserving capacity on the new one. Returns false if the new server lacks capacity or is offline.</summary>
     public bool MoveContract(ContractData contract, ServerData newServer) { return false; }
+
+    // ── Mod API v6 (game 1.9+) ────────────────────────────────────────────────
+    // Older game versions don't have these methods: calling them there throws MissingMethodException — wrap the call in
+    // try/catch (or check MinGameVersion = "1.9.0").
+
+    /// <summary>Shows a notification like a game event. <paramref name="severity"/>: "Info", "Warning" or "Critical". (v6)</summary>
+    public void ModNotify(string title, string text, string severity) { }
+    /// <summary>Triggers one of the loaded mods' random events now, by AssetName. False if there is none. (v6)</summary>
+    public bool ModTriggerEvent(string assetName) { return false; }
+    /// <summary>Puts a contract (mod or base game, by AssetName) on the contract board as a new offer. (v6)</summary>
+    public bool ModOfferContract(string assetName) { return false; }
+
+    /// <summary>A number stored for your mod in the current game — saved and loaded with it. (v6)</summary>
+    public bool  ModDataHas(string mod, string key) { return false; }
+    /// <summary>Reads a stored number, or <paramref name="fallback"/>. Use your mod's name as <paramref name="mod"/>. (v6)</summary>
+    public float ModDataGet(string mod, string key, float fallback) { return fallback; }
+    /// <summary>Stores a number for your mod in the current game. (v6)</summary>
+    public void  ModDataSet(string mod, string key, float value) { }
+    /// <summary>Forgets every stored number of a mod. (v6)</summary>
+    public void  ModDataClear(string mod) { }
 }
 
 /// <summary>Provides read/write access to the player's economy.</summary>

@@ -4,8 +4,9 @@ Official SDK for creating mods for **Server-Admin Simulator** by Ice-Phoenix.
 Reference `ServerAdminSimulator.ModSDK.dll` in your mod project, implement `IServerAdminMod`,
 and drop the compiled DLL into the game's Mods folder.
 
-> **Current API version:** v5 · **SDK version:** 1.5.1 · **Tested with game:** 1.8  
-> **MinGameVersion:** `1.5.0` for scenarios (v5), `1.3.0` for mainboards, switches and towers (v4); everything else works from `1.2.0`
+> **Current API version:** v6 · **SDK version:** 1.6.0 · **Tested with game:** 1.9  
+> **MinGameVersion:** `1.9.0` for dependencies, `loc:` texts, mod data and the new actions (v6), `1.5.0` for scenarios (v5),
+> `1.3.0` for mainboards, switches and towers (v4); everything else works from `1.2.0`
 
 ---
 
@@ -179,6 +180,30 @@ Extend `ModGameHooks` and override only what you need — all methods are no-ops
 | `OnGameLoaded(slot)` | Once, right after `OnGameStart`, when the session was loaded from a save (not for a new game) |
 
 Every hook call is wrapped by the game: an exception in your hook is logged and does not stop the game.
+
+---
+
+## Game 1.9 features (API v6)
+
+**Dependencies.** List other mods your mod builds on in `ModManifest.Dependencies` (by name). When a player picks your
+mod, the game also activates its dependencies (newest installed version) and loads them first; they are stored in the
+save too. `UpgradesFromAssetName` may point at a component, software or staff of another loaded mod.
+
+**Translatable texts.** Any text field of mod content may be `"loc:<key>"`. The game replaces it with your mod's
+`GetLocalization(language)` entry for that key in the player's language (fallback: English, then the key itself).
+
+**Mod data in the save.** `GameController.ModDataSet(modName, key, value)`, `ModDataGet(modName, key, fallback)`,
+`ModDataHas` and `ModDataClear` store numbers per game — saved and loaded with it, cleared for a new game.
+
+**Actions.** `ModNotify(title, text, "Info" | "Warning" | "Critical")` shows a dashboard notification,
+`ModTriggerEvent(assetName)` fires a random event of a loaded mod now, `ModOfferContract(assetName)` adds a contract
+(mod or base game, e.g. `C01_PixelByte`) to the contract board.
+
+Older games don't have these methods (`MissingMethodException`). If your mod should still run there, call them from a
+separate `[MethodImpl(MethodImplOptions.NoInlining)]` method inside `try/catch`.
+
+**Testing.** `"Server-Admin Simulator.exe" -sas-test-mod "<Mod name>"` starts a new, unsaved test game with only that
+mod (plus its dependencies).
 
 ---
 
