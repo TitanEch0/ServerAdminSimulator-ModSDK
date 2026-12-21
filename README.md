@@ -4,8 +4,8 @@ Official SDK for creating mods for **Server-Admin Simulator** by Ice-Phoenix.
 Reference `ServerAdminSimulator.ModSDK.dll` in your mod project, implement `IServerAdminMod`,
 and drop the compiled DLL into the game's Mods folder.
 
-> **Current API version:** v4.0  
-> **MinGameVersion:** `1.3.0` (for the hardware content of v4; everything else works from `1.2.0`)
+> **Current API version:** v5 · **SDK version:** 1.5.1 · **Tested with game:** 1.8  
+> **MinGameVersion:** `1.5.0` for scenarios (v5), `1.3.0` for mainboards, switches and towers (v4); everything else works from `1.2.0`
 
 ---
 
@@ -163,11 +163,11 @@ Extend `ModGameHooks` and override only what you need — all methods are no-ops
 
 | Hook | Fires when… |
 |---|---|
-| `OnGameStart(gc)` | A new game session begins |
+| `OnGameStart(gc)` | Once per session after it is fully set up — new game or loaded save, before the first tick *(game 1.8.2+; earlier versions never called it)* |
 | `OnTick(gc, tick)` | Each simulation tick |
 | `OnContractAccepted(contract, gc)` | Player accepts a contract |
 | `OnContractCompleted(contract, gc)` | Contract is fulfilled successfully |
-| `OnContractCancelled(contract, gc)` | Contract is cancelled |
+| `OnContractCancelled(contract, gc)` | A contract ends early: cancelled or declined by the player, its server sold *(1.8.2+)*, or taken by a rival or an event |
 | `OnHackSucceeded(reward, gc)` | A hack attempt succeeds |
 | `OnHackFailed(gc)` | A hack attempt fails |
 | `OnServerPurchased(chassisName, gc)` | Player purchases a new server |
@@ -175,8 +175,10 @@ Extend `ModGameHooks` and override only what you need — all methods are no-ops
 | `OnReputationTierChanged(newTier, gc)` | Player's reputation tier changes |
 | `OnDatacenterExpanded(newLevel, gc)` | Datacenter capacity is expanded |
 | `OnGameOver(gc)` | Game-over condition is reached |
-| `OnGameSaved(slot)` | Game is saved to a slot |
-| `OnGameLoaded(slot)` | A save file is loaded |
+| `OnGameSaved(slot)` | After every save, manual or automatic |
+| `OnGameLoaded(slot)` | Once, right after `OnGameStart`, when the session was loaded from a save (not for a new game) |
+
+Every hook call is wrapped by the game: an exception in your hook is logged and does not stop the game.
 
 ---
 
@@ -331,6 +333,8 @@ Mods can be added to a save later but never removed, and the save cannot be play
 ---
 
 ## What mods cannot change
+
+**Weekly challenge (game 1.8):** it can be played with mods, but then the result is not added to the Steam leaderboard.
 
 The story campaign belongs to the game: mods can neither add to it nor change it. There is no API for chapters, dialogs or endings,
 translations for story texts (keys starting with `story.`) are ignored, and a contract whose `AssetName` starts with `Story_` is skipped.

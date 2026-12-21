@@ -4,6 +4,25 @@ All notable changes to the Server-Admin Simulator Modding SDK are documented her
 
 ---
 
+## v1.5.1 (2026-12-21)
+
+Checked against game v1.8: every type, field and method of the SDK still matches the game exactly, so mods built with
+SDK 1.4.0 or 1.5.0 keep running unchanged. No API changes.
+
+### Hooks (fixed in game v1.8.2)
+- `OnGameStart` was never called by the game. From game v1.8.2 on it fires once per session after the game is set up
+  (new game or loaded save), before the first tick.
+- `OnGameLoaded` was also called for new games and before the save was applied. It now fires only for a loaded save,
+  right after `OnGameStart`.
+- `OnContractCancelled` now also fires when a contract ends because its server is sold.
+- XML docs of the hooks describe exactly when they fire (`OnComponentUpgraded` also reports `"Storage"`,
+  `OnGameSaved` fires for automatic saves too).
+
+### Docs
+- README: current API v5 / game 1.8 in the header, hook table updated, note on the weekly challenge leaderboard.
+
+---
+
 ## v1.5.0 (2026-12-11)
 
 Goes with game v1.5.0.
